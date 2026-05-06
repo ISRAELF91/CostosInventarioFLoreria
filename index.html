@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheyla's Flores & Detalles</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <div class="header-logo">
+            <img src="logo.png" alt="Logo Sheyla" class="logo-img" onerror="this.style.display='none'">
+            <h1>Sheyla's Detalles</h1>
+            <p class="subtitulo">Sistema de Costos e Inventario</p>
+        </div>
+        
+        <div class="menu">
+            <button onclick="mostrarSeccion('seccion-1')" class="activo" id="btn-sec-1">🌸 Flores</button>
+            <button onclick="mostrarSeccion('seccion-2')" id="btn-sec-2">💐 Arreglos</button>
+            <button onclick="mostrarSeccion('seccion-3')" id="btn-sec-3">💰 Cotizar</button>
+            <button onclick="mostrarSeccion('seccion-4')" id="btn-sec-4">📖 Catálogo</button>
+        </div>
+
+        <div id="seccion-1" class="seccion">
+            <h2>Crear Nueva Flor</h2>
+            <div class="input-grupo">
+                <input type="text" id="nombreNuevaFlor" placeholder="Ej: Rosa Eterna Roja...">
+            </div>
+            
+            <div class="caja-agrupacion">
+                <input type="text" id="buscadorS1" placeholder="🔍 Buscar material en inventario..." onkeyup="filtrarMateriales('buscadorS1', 'inventarioS1')">
+                <select id="inventarioS1"></select>
+                <div class="fila-input">
+                    <input type="number" id="cantidadS1" value="1" step="any" placeholder="Cantidad">
+                    <button class="btn-secundario" onclick="agregarMaterialAFlor()">Añadir ➕</button>
+                </div>
+            </div>
+
+            <div class="caja-resumen">
+                <ul id="listaTemporalFlor"></ul>
+                <div class="total-resumen">
+                    <span>Costo de la Flor:</span>
+                    <span id="totalTemporalFlor" class="precio-destacado">S/ 0.00</span>
+                </div>
+            </div>
+            <button class="btn-principal" onclick="guardarFlor()">💾 GUARDAR FLOR</button>
+
+            <div class="caja-agrupacion" style="margin-top: 30px;">
+                <div class="cabecera-gestor">
+                    <h3>📋 Mis Flores Creadas</h3>
+                    <span id="contadorFlores" class="badge">0</span>
+                </div>
+                <p class="texto-ayuda">Administra y elimina las flores que ya no utilices.</p>
+                <div id="listaFloresExistentes" class="lista-borrar scroll-moderno">
+                    </div>
+            </div>
+        </div>
+
+        <div id="seccion-2" class="seccion" style="display:none;">
+            <h2>Armar Nuevo Arreglo</h2>
+            <div class="input-grupo">
+                <input type="text" id="nombreArreglo" placeholder="Nombre del Arreglo (Ej: Ramo Buchón)...">
+            </div>
+
+            <div class="caja-agrupacion">
+                <label>Añadir Flores Creadas:</label>
+                <select id="listaFloresGuardadas"></select>
+                <div class="fila-input">
+                    <input type="number" id="cantidadFlorS2" value="1" placeholder="Cant.">
+                    <button class="btn-secundario" onclick="agregarFlorAArreglo()">Añadir Flor 🌸</button>
+                </div>
+            </div>
+
+            <div class="caja-agrupacion">
+                <label>Añadir Materiales Extra (Inventario):</label>
+                <input type="text" id="buscadorS2" placeholder="🔍 Buscar papel, cinta, etc..." onkeyup="filtrarMateriales('buscadorS2', 'inventarioS2')">
+                <select id="inventarioS2"></select>
+                <div class="fila-input">
+                    <input type="number" id="cantidadMatS2" value="1" placeholder="Cant.">
+                    <button class="btn-secundario" onclick="agregarMaterialAArreglo()">Añadir Extra 🎀</button>
+                </div>
+            </div>
+
+            <div class="caja-agrupacion highlight-box">
+                <label>Mano de Obra (S/):</label>
+                <input type="number" id="manoObraArreglo" value="0" onkeyup="renderizarArregloTemporal()" onchange="renderizarArregloTemporal()">
+            </div>
+
+            <div class="caja-resumen">
+                <ul id="listaTemporalArreglo"></ul>
+                <div class="total-resumen">
+                    <span>Costo de Producción:</span>
+                    <span id="totalTemporalArreglo" class="precio-destacado">S/ 0.00</span>
+                </div>
+            </div>
+            <button class="btn-principal" onclick="guardarArreglo()">💾 GUARDAR ARREGLO</button>
+        </div>
+
+        <div id="seccion-3" class="seccion" style="display:none;">
+            <h2>Cotizador Rápido</h2>
+            <p class="texto-ayuda">Elige un arreglo base y añade detalles únicos para tu cliente.</p>
+            
+            <div class="caja-agrupacion">
+                <select id="listaArreglosGuardados" onchange="seleccionarArregloBase()"></select>
+                <div id="infoArregloBase" style="display:none; margin-top:10px;" class="badge-costo">
+                    Costo Base: <strong id="costoBaseS3">S/ 0.00</strong>
+                </div>
+            </div>
+            
+            <div class="caja-agrupacion">
+                <label>Detalle Único (No inventariado):</label>
+                <input type="text" id="nombreCustom" placeholder="Ej: Globo Burbuja Personalizado">
+                <div class="fila-input">
+                    <input type="number" id="precioCustom" placeholder="Precio (S/)">
+                    <input type="number" id="cantCustom" value="1" placeholder="Cant.">
+                </div>
+                <button class="btn-secundario" style="margin-top: 10px;" onclick="agregarDetalleCustom()">Añadir Detalle Extra 🍫</button>
+            </div>
+            
+            <div class="caja-resumen ticket-final">
+                <ul id="listaAdicionalesS3"></ul>
+                <div class="separador-ticket"></div>
+                <h3 class="titulo-final">PRECIO FINAL SUGERIDO</h3>
+                <div id="precioFinalS3" class="precio-gigante">S/ 0.00</div>
+            </div>
+        </div>
+
+        <div id="seccion-4" class="seccion" style="display:none;">
+            <h2>Catálogo General</h2>
+            <p class="texto-ayuda">Todos los arreglos costeados hasta la fecha.</p>
+            <div id="contenedorCatalogo" class="scroll-moderno" style="max-height: 60vh;"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
