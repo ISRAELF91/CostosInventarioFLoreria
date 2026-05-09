@@ -38,7 +38,7 @@ const misMateriales = [
     { nombre: 'Lotso 22cm', precio: 13.56 },
     { nombre: 'Cartera cadena', precio: 2.825 },
     { nombre: 'Globo burbuja # 24', precio: 0.565 },
-    { nombre: 'Portatarjetero metal', precio: 5.65 },
+    { nombre: 'Portatarjetero metal', precio: 0.565 },
     { nombre: 'Chocolatero (Docena)', precio: 0.6591 },
     { nombre: 'Vinil', precio: 2.825 },
     { nombre: 'Margaritas ', precio: 0.452 },
